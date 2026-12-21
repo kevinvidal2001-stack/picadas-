@@ -1,0 +1,207 @@
+
+
+<!DOCTYPE html>
+
+<html lang="es">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<title>STREET BUILD</title>
+
+<style>
+
+*{box-sizing:border-box}
+
+body{margin:0;background:#101114;color:#fff;font-family:Arial,sans-serif}
+
+header{padding:24px 18px;background:#191b20;border-bottom:1px solid #383b42}
+
+h1{margin:0;color:#f04444;font-size:30px;letter-spacing:2px}
+
+small{color:#aaa}
+
+main{padding:18px;max-width:600px;margin:auto}
+
+.panel{background:#1c1f25;border:1px solid #363a43;border-radius:14px;padding:18px;margin:15px 0}
+
+h2{margin-top:0}
+
+.car{height:145px;position:relative;margin:20px 0}
+
+.bodycar{position:absolute;bottom:35px;left:12%;width:76%;height:65px;background:#c9c9c9;border-radius:35px 55px 12px 12px;border-bottom:8px solid #777}
+
+.window{position:absolute;bottom:100px;left:38%;width:30%;height:40px;background:#252d36;transform:skew(-18deg);border-radius:12px 15px 0 0}
+
+.wheel{position:absolute;bottom:18px;width:43px;height:43px;background:#090909;border:7px solid #666;border-radius:50%}
+
+.w1{left:23%}.w2{right:23%}
+
+button{width:100%;padding:14px;margin:6px 0;background:#d93636;border:0;border-radius:9px;color:white;font-size:16px;font-weight:bold}
+
+button.secondary{background:#343943}
+
+.stat{display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid #343943}
+
+.hidden{display:none}
+
+input{width:100%;accent-color:#e33}
+
+#track{height:180px;background:linear-gradient(#343943 0 55%,#25282e 55%);border-radius:12px;position:relative;overflow:hidden}
+
+#track:after{content:"";position:absolute;top:65%;left:0;width:100%;border-top:3px dashed white}
+
+#player{position:absolute;left:15%;bottom:35px;font-size:48px;transition:left .15s}
+
+</style>
+
+</head>
+
+<body>
+
+<header>
+
+<h1>STREET BUILD</h1>
+
+<small>MONTEVIDEO · URUGUAY</small>
+
+</header>
+
+<main>
+
+<section id="home">
+
+<div class="panel">
+
+<h2>Tu primer garaje</h2>
+
+<p>Empezá desde abajo. Prepará tu auto y ganate un lugar en la calle.</p>
+
+<div class="car">
+
+<div class="window"></div><div class="bodycar"></div>
+
+<div class="wheel w1"></div><div class="wheel w2"></div>
+
+</div>
+
+<h2>Volkswagen Gol cuadrado</h2>
+
+<div class="stat"><span>Motor</span><b>1.6</b></div>
+
+<div class="stat"><span>Potencia</span><b id="power">80 CV</b></div>
+
+<div class="stat"><span>Dinero</span><b id="money">$ 25.000</b></div>
+
+<button onclick="show('garage')">ENTRAR AL GARAJE</button>
+
+</div>
+
+</section>
+
+<section id="garage" class="hidden">
+
+<div class="panel">
+
+<h2>Preparación mecánica</h2>
+
+<p>Elegí qué querés instalar. Cada modificación cuesta dinero.</p>
+
+<div class="stat"><span>Filtro deportivo</span><b>+$ 3 CV · $ 2.000</b></div>
+
+<button onclick="upgrade(3,2000)">Instalar filtro</button>
+
+<div class="stat"><span>Escape libre</span><b>+$ 5 CV · $ 4.000</b></div>
+
+<button onclick="upgrade(5,4000)">Instalar escape</button>
+
+<div class="stat"><span>Carburación</span><b>+$ 4 CV · $ 3.000</b></div>
+
+<button onclick="upgrade(4,3000)">Preparar carburación</button>
+
+<div class="stat"><span>Potencia actual</span><b id="power2">80 CV</b></div>
+
+<div class="stat"><span>Dinero disponible</span><b id="money2">$ 25.000</b></div>
+
+<button onclick="show('home')" class="secondary">Volver</button>
+
+<button onclick="show('test')">PROBAR EL AUTO</button>
+
+</div>
+
+</section>
+
+<section id="test" class="hidden">
+
+<div class="panel">
+
+<h2>Prueba de conducción</h2>
+
+<p>Acelerá y probá el auto.</p>
+
+<div id="track"><div id="player">🚗</div></div>
+
+<p>Velocidad: <b id="speed">0 km/h</b></p>
+
+<input id="gas" type="range" min="0" max="100" value="0">
+
+<p><small>Deslizá para acelerar.</small></p>
+
+<button onclick="show('garage')" class="secondary">Volver al garaje</button>
+
+</div>
+
+</section>
+
+</main>
+
+<script>
+
+let money=25000,power=80,speed=0;
+
+function show(id){
+
+document.querySelectorAll('main section').forEach(s=>s.classList.add('hidden'));
+
+document.getElementById(id).classList.remove('hidden');
+
+}
+
+function update(){
+
+['money','money2'].forEach(id=>document.getElementById(id).textContent='$ '+money.toLocaleString('es-UY'));
+
+['power','power2'].forEach(id=>document.getElementById(id).textContent=power+' CV');
+
+}
+
+function upgrade(cv,cost){
+
+if(money<cost){alert('No tenés dinero suficiente.');return;}
+
+money-=cost;power+=cv;update();
+
+alert('¡Modificación instalada!');
+
+}
+
+document.getElementById('gas').addEventListener('input',function(){
+
+speed=Number(this.value)*1.8;
+
+document.getElementById('speed').textContent=Math.round(speed)+' km/h';
+
+document.getElementById('player').style.left=(15+this.value*.65)+'%';
+
+});
+
+update();
+
+</script>
+
+</body>
+
+</html>
