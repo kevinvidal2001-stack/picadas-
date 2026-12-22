@@ -1,207 +1,99 @@
-
-
 <!DOCTYPE html>
-
 <html lang="es">
-
 <head>
-
-<meta charset="UTF-8">
-
-<meta name="viewport" content="width=device-width, initial-scale=1">
-
-<title>STREET BUILD</title>
-
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#111318">
+<title>STREET BUILD — Demo 0.1</title>
 <style>
-
-*{box-sizing:border-box}
-
-body{margin:0;background:#101114;color:#fff;font-family:Arial,sans-serif}
-
-header{padding:24px 18px;background:#191b20;border-bottom:1px solid #383b42}
-
-h1{margin:0;color:#f04444;font-size:30px;letter-spacing:2px}
-
-small{color:#aaa}
-
-main{padding:18px;max-width:600px;margin:auto}
-
-.panel{background:#1c1f25;border:1px solid #363a43;border-radius:14px;padding:18px;margin:15px 0}
-
-h2{margin-top:0}
-
-.car{height:145px;position:relative;margin:20px 0}
-
-.bodycar{position:absolute;bottom:35px;left:12%;width:76%;height:65px;background:#c9c9c9;border-radius:35px 55px 12px 12px;border-bottom:8px solid #777}
-
-.window{position:absolute;bottom:100px;left:38%;width:30%;height:40px;background:#252d36;transform:skew(-18deg);border-radius:12px 15px 0 0}
-
-.wheel{position:absolute;bottom:18px;width:43px;height:43px;background:#090909;border:7px solid #666;border-radius:50%}
-
-.w1{left:23%}.w2{right:23%}
-
-button{width:100%;padding:14px;margin:6px 0;background:#d93636;border:0;border-radius:9px;color:white;font-size:16px;font-weight:bold}
-
-button.secondary{background:#343943}
-
-.stat{display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid #343943}
-
-.hidden{display:none}
-
-input{width:100%;accent-color:#e33}
-
-#track{height:180px;background:linear-gradient(#343943 0 55%,#25282e 55%);border-radius:12px;position:relative;overflow:hidden}
-
-#track:after{content:"";position:absolute;top:65%;left:0;width:100%;border-top:3px dashed white}
-
-#player{position:absolute;left:15%;bottom:35px;font-size:48px;transition:left .15s}
-
+:root{--bg:#111318;--panel:#1b1e25;--line:#333844;--red:#e23b36;--txt:#f3f4f6;--muted:#a8adb8}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:var(--bg);color:var(--txt);font-family:system-ui,-apple-system,Segoe UI,sans-serif;overflow:hidden;touch-action:manipulation}
+.screen{display:none;min-height:100dvh;padding:18px 16px 22px}.screen.active{display:flex;flex-direction:column}
+.brand{font-weight:900;letter-spacing:3px;font-size:26px}.brand span{color:var(--red)}.sub{color:var(--muted);font-size:11px;letter-spacing:2px;margin-top:3px}
+button{border:1px solid var(--line);background:#252a33;color:white;border-radius:12px;padding:14px 16px;font-weight:800;font-size:15px}
+button.primary{background:var(--red);border-color:var(--red)}button:active{transform:scale(.98)}
+.hero{margin:auto 0;text-align:center}.hero .brand{font-size:34px}.tag{color:var(--muted);margin:12px 0 28px;font-size:13px}
+.menu{display:grid;gap:10px;max-width:420px;width:100%;margin:0 auto}
+.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:14px;margin-bottom:12px}
+h2{font-size:19px;margin:0 0 10px}p{color:var(--muted);font-size:13px;line-height:1.5;margin:6px 0}
+.carbox{height:230px;position:relative;border-radius:16px;overflow:hidden;background:linear-gradient(#353e4a 0%,#222832 65%,#171a20 65%);margin-bottom:14px}
+.sun{position:absolute;right:28px;top:25px;width:50px;height:50px;border-radius:50%;background:#b6bac0;opacity:.35}
+.building{position:absolute;bottom:82px;left:0;right:0;height:90px;background:repeating-linear-gradient(90deg,#252a32 0 45px,#333944 46px 50px);opacity:.8}
+.street{position:absolute;bottom:0;height:70px;width:100%;background:#15171b}.stripe{position:absolute;bottom:30px;width:100%;border-top:3px dashed #b5b7bb;opacity:.5}
+.car{position:absolute;bottom:42px;left:18%;width:64%;height:80px;transition:left .15s}
+.bodycar{position:absolute;bottom:12px;left:0;width:100%;height:42px;background:#bd2828;border:3px solid #701b1b;border-radius:12px 22px 7px 7px;box-shadow:inset 0 -7px #8d2020}
+.roof{position:absolute;left:24%;bottom:47px;width:43%;height:32px;background:#a52323;border:3px solid #701b1b;border-radius:12px 14px 0 0}
+.window{position:absolute;left:29%;bottom:52px;width:17%;height:22px;background:#8fa6b6;border:2px solid #4c5b68}
+.window2{position:absolute;left:48%;bottom:52px;width:15%;height:22px;background:#8fa6b6;border:2px solid #4c5b68}
+.wheel{position:absolute;bottom:0;width:28px;height:28px;border-radius:50%;background:#111;border:5px solid #666;box-shadow:inset 0 0 0 3px #222}.w1{left:15%}.w2{right:13%}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.stat{background:#14171d;border-radius:10px;padding:10px;text-align:center}.stat b{display:block;font-size:16px}.stat small{color:var(--muted);font-size:10px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:9px}.parts button{width:100%;text-align:left}.parts small{display:block;color:var(--muted);font-weight:500;margin-top:4px}
+#drive{padding:0}.hud{position:absolute;top:14px;left:14px;right:14px;display:flex;justify-content:space-between;gap:8px;z-index:3}.hudbox{background:#12151bdc;border:1px solid #353a44;border-radius:10px;padding:9px 12px;font-size:12px}
+.scene{position:absolute;inset:0;background:linear-gradient(#313a47 0%,#202631 58%,#171a20 58%);overflow:hidden}
+.cityline{position:absolute;bottom:42%;height:18%;width:200%;background:repeating-linear-gradient(90deg,#262d37 0 50px,#3b424d 51px 56px,#242a33 57px 100px);animation:city 8s linear infinite}
+.road{position:absolute;bottom:0;height:42%;width:100%;background:#17191e}.roadline{position:absolute;bottom:20%;width:200%;border-top:4px dashed #b9b9bd;animation:road 1s linear infinite}
+@keyframes road{to{transform:translateX(-50%)}}@keyframes city{to{transform:translateX(-30%)}}
+.drivingcar{position:absolute;bottom:25%;left:20%;width:52%;height:100px;max-width:300px}
+.controls{position:absolute;bottom:18px;left:16px;right:16px;display:flex;justify-content:space-between;align-items:end;z-index:4}
+.control{width:78px;height:78px;border-radius:50%;background:#222833dd;border:2px solid #515967;font-size:12px}
+.control.gas{width:95px;height:95px;background:#b92c29;border-color:#e04b45}
+.pedal{display:flex;gap:10px}
+.gear{position:absolute;bottom:125px;right:18px;z-index:4;background:#181c24dd;border-radius:12px;padding:10px;display:flex;gap:6px}
+.gear button{padding:9px 12px}
+.toast{position:absolute;top:70px;left:50%;transform:translateX(-50%);background:#171b22e8;padding:10px 14px;border-radius:10px;z-index:5;font-size:12px;display:none}
+@media(min-width:700px){.screen{max-width:680px;margin:auto}.scene{position:fixed}.carbox{height:280px}}
 </style>
-
 </head>
-
 <body>
-
-<header>
-
-<h1>STREET BUILD</h1>
-
-<small>MONTEVIDEO · URUGUAY</small>
-
-</header>
-
-<main>
-
-<section id="home">
-
-<div class="panel">
-
-<h2>Tu primer garaje</h2>
-
-<p>Empezá desde abajo. Prepará tu auto y ganate un lugar en la calle.</p>
-
-<div class="car">
-
-<div class="window"></div><div class="bodycar"></div>
-
-<div class="wheel w1"></div><div class="wheel w2"></div>
-
-</div>
-
-<h2>Volkswagen Gol cuadrado</h2>
-
-<div class="stat"><span>Motor</span><b>1.6</b></div>
-
-<div class="stat"><span>Potencia</span><b id="power">80 CV</b></div>
-
-<div class="stat"><span>Dinero</span><b id="money">$ 25.000</b></div>
-
-<button onclick="show('garage')">ENTRAR AL GARAJE</button>
-
-</div>
-
+<section id="home" class="screen active">
+ <div class="hero"><div class="brand">STREET<span>BUILD</span></div><div class="sub">MONTEVIDEO STREET PROJECT</div>
+ <div class="tag">Demo de desarrollo · versión 0.1</div>
+ <div class="menu"><button class="primary" onclick="show('garage')">JUGAR</button><button onclick="show('about')">ACERCA DE LA DEMO</button></div></div>
+ <p style="text-align:center">Prototipo jugable · progreso local de esta sesión</p>
 </section>
-
-<section id="garage" class="hidden">
-
-<div class="panel">
-
-<h2>Preparación mecánica</h2>
-
-<p>Elegí qué querés instalar. Cada modificación cuesta dinero.</p>
-
-<div class="stat"><span>Filtro deportivo</span><b>+$ 3 CV · $ 2.000</b></div>
-
-<button onclick="upgrade(3,2000)">Instalar filtro</button>
-
-<div class="stat"><span>Escape libre</span><b>+$ 5 CV · $ 4.000</b></div>
-
-<button onclick="upgrade(5,4000)">Instalar escape</button>
-
-<div class="stat"><span>Carburación</span><b>+$ 4 CV · $ 3.000</b></div>
-
-<button onclick="upgrade(4,3000)">Preparar carburación</button>
-
-<div class="stat"><span>Potencia actual</span><b id="power2">80 CV</b></div>
-
-<div class="stat"><span>Dinero disponible</span><b id="money2">$ 25.000</b></div>
-
-<button onclick="show('home')" class="secondary">Volver</button>
-
-<button onclick="show('test')">PROBAR EL AUTO</button>
-
-</div>
-
+<section id="garage" class="screen">
+ <div class="top"><div><div class="brand">STREET<span>BUILD</span></div><div class="sub">TU GARAJE · MAROÑAS</div></div><button onclick="show('home')">← Inicio</button></div>
+ <div class="carbox"><div class="sun"></div><div class="building"></div><div class="street"></div><div class="stripe"></div>
+ <div class="car" id="car"><div class="roof"></div><div class="window"></div><div class="window2"></div><div class="bodycar"></div><div class="wheel w1"></div><div class="wheel w2"></div></div></div>
+ <div class="panel"><h2>Volkswagen Gol cuadrado</h2><p>Tu primer auto · motor original · tracción delantera</p>
+ <div class="stats"><div class="stat"><b id="hp">72</b><small>HP estimados</small></div><div class="stat"><b id="weight">920</b><small>KG</small></div><div class="stat"><b id="cash">$ 8.000</b><small>Dinero demo</small></div></div></div>
+ <div class="grid2"><button onclick="show('prep')">🔧 Preparar auto</button><button class="primary" onclick="show('drive')">🏁 Salir a probar</button></div>
+ <p>Demo: las cifras y piezas son ilustrativas, no una simulación mecánica completa todavía.</p>
 </section>
-
-<section id="test" class="hidden">
-
-<div class="panel">
-
-<h2>Prueba de conducción</h2>
-
-<p>Acelerá y probá el auto.</p>
-
-<div id="track"><div id="player">🚗</div></div>
-
-<p>Velocidad: <b id="speed">0 km/h</b></p>
-
-<input id="gas" type="range" min="0" max="100" value="0">
-
-<p><small>Deslizá para acelerar.</small></p>
-
-<button onclick="show('garage')" class="secondary">Volver al garaje</button>
-
-</div>
-
+<section id="prep" class="screen">
+ <div class="top"><div><div class="brand">STREET<span>BUILD</span></div><div class="sub">PREPARACIÓN</div></div><button onclick="show('garage')">← Garaje</button></div>
+ <div class="panel"><h2>Motor y puesta a punto</h2><p>Elegí una modificación y mirá cómo cambia el rendimiento del prototipo.</p></div>
+ <div class="parts grid2">
+ <button onclick="part('Filtro de aire deportivo',3,0)">Filtro deportivo<small>+3 HP estimados · $1.200</small></button>
+ <button onclick="part('Escape libre',5,0)">Escape libre<small>+5 HP estimados · $2.500</small></button>
+ <button onclick="part('Carburación ajustada',4,0)">Carburación<small>+4 HP estimados · $1.000</small></button>
+ <button onclick="part('Alivianado básico',0,-25)">Alivianado<small>−25 kg · $1.800</small></button>
+ </div>
+ <div class="panel"><h2>Instalaciones</h2><p id="installed">Motor original sin modificaciones.</p><p>En próximas versiones: medidas, tolerancias, piezas compatibles, armado y pruebas de motor.</p></div>
+ <button class="primary" onclick="show('garage')">Volver al garaje</button>
 </section>
-
-</main>
-
+<section id="drive" class="screen">
+ <div class="scene"><div class="cityline"></div><div class="road"></div><div class="roadline"></div>
+ <div class="drivingcar"><div class="roof"></div><div class="window"></div><div class="window2"></div><div class="bodycar"></div><div class="wheel w1"></div><div class="wheel w2"></div></div></div>
+ <div class="hud"><div class="hudbox">STREET BUILD · TEST DRIVE</div><div class="hudbox"><span id="speed">0</span> km/h · <span id="rpm">900</span> rpm</div></div>
+ <div class="toast" id="toast">¡Probando!</div>
+ <div class="gear"><button onclick="gear(-1)">−</button><b id="g">N</b><button onclick="gear(1)">+</button></div>
+ <div class="controls"><button class="control" onclick="brake()">FRENO</button><div class="pedal"><button class="control gas" onpointerdown="gasOn()" onpointerup="gasOff()" onpointerleave="gasOff()">ACELERAR</button></div><button class="control" onclick="show('garage')">GARAGE</button></div>
+</section>
+<section id="about" class="screen">
+ <div class="top"><div class="brand">STREET<span>BUILD</span></div><button onclick="show('home')">← Inicio</button></div>
+ <div class="panel"><h2>Demo 0.1</h2><p>Primer prototipo de interfaz y conducción para revisar el estilo, el flujo entre garaje/preparación/prueba y los controles táctiles.</p><p>Esto todavía no es la versión final ni una app nativa de App Store. Se abre en Safari y se puede probar en pantalla completa.</p><p>Próximas capas: sonido, física de motor y caja, tráfico, mapa de Montevideo, guardado de progreso y gráficos más detallados.</p></div>
+ <button class="primary" onclick="show('garage')">Entrar al juego</button>
+</section>
 <script>
-
-let money=25000,power=80,speed=0;
-
-function show(id){
-
-document.querySelectorAll('main section').forEach(s=>s.classList.add('hidden'));
-
-document.getElementById(id).classList.remove('hidden');
-
-}
-
-function update(){
-
-['money','money2'].forEach(id=>document.getElementById(id).textContent='$ '+money.toLocaleString('es-UY'));
-
-['power','power2'].forEach(id=>document.getElementById(id).textContent=power+' CV');
-
-}
-
-function upgrade(cv,cost){
-
-if(money<cost){alert('No tenés dinero suficiente.');return;}
-
-money-=cost;power+=cv;update();
-
-alert('¡Modificación instalada!');
-
-}
-
-document.getElementById('gas').addEventListener('input',function(){
-
-speed=Number(this.value)*1.8;
-
-document.getElementById('speed').textContent=Math.round(speed)+' km/h';
-
-document.getElementById('player').style.left=(15+this.value*.65)+'%';
-
-});
-
-update();
-
+let hp=72, weight=920, cash=8000, gearN=0, speed=0, gas=false, mods=[];
+function show(id){document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));document.getElementById(id).classList.add('active');if(id==='drive')driveLoop()}
+function part(name,power,kg){let cost= name==='Filtro de aire deportivo'?1200:name==='Escape libre'?2500:name==='Carburación ajustada'?1000:1800;if(cash<cost){alert('No te alcanza en esta demo.');return}cash-=cost;hp+=power;weight+=kg;mods.push(name);document.getElementById('hp').textContent=hp;document.getElementById('weight').textContent=weight;document.getElementById('cash').textContent='$ '+cash.toLocaleString('es-UY');document.getElementById('installed').textContent=mods.join(' · ');document.getElementById('toast')?.style&&(document.getElementById('toast').textContent=name+' instalado');}
+function gear(d){gearN=Math.max(-1,Math.min(5,gearN+d));document.getElementById('g').textContent=gearN<0?'R':gearN===0?'N':gearN; }
+function gasOn(){gas=true}function gasOff(){gas=false}function brake(){speed=Math.max(0,speed-8);document.getElementById('speed').textContent=Math.round(speed)}
+let last=0;function driveLoop(){if(!document.getElementById('drive').classList.contains('active'))return;speed=gas?Math.min(gearN===0?12:gearN*28+15,speed+0.35):Math.max(0,speed-0.18);document.getElementById('speed').textContent=Math.round(speed);document.getElementById('rpm').textContent=Math.round(900+speed*gearN*110);requestAnimationFrame(driveLoop)}
 </script>
-
-</body>
-
-</html>
+</body></html>
